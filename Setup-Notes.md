@@ -1,5 +1,13 @@
 This page contains a log of relevant actions taken in setting up this application
 
+## Local Dev
+
+### lint-staged
+
+lint-staged can inadvertently delete unstaged work during certain situation where a commit fails checks. Always stage changes before running a commit, and in rare circumstances where this happens work can be retrieved via this command:
+
+`gitk --all $( git fsck --no-reflog | awk '/dangling commit/ {print $3}' )`
+
 
 ## Storybook
 
